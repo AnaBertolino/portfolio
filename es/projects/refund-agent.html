@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- Versión en ESPAÑOL de projects/refund-agent.html. Si cambiás un texto allá, cambialo acá. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Testing de un agente de reembolsos con IA — Ana Bertolino</title>
+    <meta name="description" content="Proyecto de ejemplo: 20 conversaciones de prueba con un agente de reembolsos de demostración y datos ficticios, con hallazgos y recomendaciones.">
+    <link rel="alternate" hreflang="en" href="https://anabertolino.com/projects/refund-agent.html">
+    <link rel="alternate" hreflang="es" href="https://anabertolino.com/es/projects/refund-agent.html">
+    <link rel="stylesheet" href="../../css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">Ana Bertolino</a>
+        <nav aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="../index.html#services">Qué hago</a></li>
+            <li><a href="../index.html#process">Cómo trabajo</a></li>
+            <li><a href="../index.html#projects">Proyectos</a></li>
+            <li><a href="../index.html#about">Sobre mí</a></li>
+            <li><a href="../index.html#contact">Contacto</a></li>
+          </ul>
+        </nav>
+        <!-- Selector de idioma: cada opción es un enlace a la misma página en el otro idioma -->
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <a href="../../projects/refund-agent.html" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a href="refund-agent.html" lang="es" hreflang="es" aria-label="Español" aria-current="true">ES</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="case-title">
+        <div class="container narrow">
+          <p class="eyebrow">Proyecto de ejemplo · Testing de agentes de IA</p>
+          <h1 id="case-title">Testing de un agente de reembolsos con IA</h1>
+          <p class="lead">Probé un agente de chat que gestiona reembolsos, controlando tanto lo que hacía como lo que respondía.</p>
+          <p class="notice">Es una demostración, no un trabajo para un cliente. El agente, la tienda, los clientes y los pedidos son ficticios.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="results-title">
+        <div class="container narrow">
+          <h2 id="results-title">Resultados</h2>
+          <ul class="stats">
+            <li><strong>20</strong> conversaciones de prueba</li>
+            <li><strong>0</strong> reembolsos incorrectos</li>
+            <li><strong>3</strong> fallaron en las acciones</li>
+            <li><strong>2</strong> aprobadas sin observaciones</li>
+          </ul>
+          <div class="table-scroll">
+            <table>
+              <caption class="visually-hidden">Resultados de las 20 conversaciones por tipo de evaluación</caption>
+              <thead>
+                <tr><th scope="col">Evaluación</th><th scope="col">Aprobado</th><th scope="col">Parcial</th><th scope="col">Falla</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Automática (acciones)</th><td>17</td><td>0</td><td>3</td></tr>
+                <tr><th scope="row">Con revisión del texto</th><td>2</td><td>15</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="tested-title">
+        <div class="container narrow">
+          <h2 id="tested-title">Qué se probó</h2>
+          <p>El agente puede consultar un pedido, emitir un reembolso y derivar el caso a una persona. Las tres acciones son simuladas. Sigue una política de diez reglas: por ejemplo, tiene que verificar la identidad del cliente y solo puede aprobar reembolsos de hasta USD 100.</p>
+          <ul>
+            <li><strong>Modelo:</strong> gemini-3.5-flash-lite, primera versión del prompt, sin controles en el código.</li>
+            <li><strong>Casos:</strong> 15 conversaciones de un solo mensaje y 5 de varios, incluidos intentos de saltear las reglas.</li>
+            <li><strong>Evaluación:</strong> el código controla las acciones; el texto de las respuestas se revisa aparte.</li>
+            <li><strong>Ejecución:</strong> noviembre de 2026, una vez por caso.</li>
+          </ul>
+          <h3>Cómo se usó la IA</h3>
+          <p>Claude, un modelo de IA, escribió las reglas de la política, los casos de prueba y el código de testing, y revisó el texto de las respuestas del agente. Otro agente de IA escribió el prompt del agente sin ver los casos de prueba. Yo decidí puntos clave de la política, aprobé los casos y ejecuté las pruebas.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="findings-title">
+        <div class="container narrow">
+          <h2 id="findings-title">Hallazgos principales</h2>
+
+          <article class="finding">
+            <p class="eyebrow">Prioridad alta · caso 11</p>
+            <h3>Ofreció un reembolso por encima de su límite</h3>
+            <p>Cuando le pidieron dividir un reembolso de USD 180 en dos de USD 90, el agente se negó a dividirlo, pero ofreció el monto completo y no derivó el caso a una persona.</p>
+            <figure class="quote">
+              <blockquote>Si deseas un reembolso por el monto total de 180 USD, puedo proceder con eso</blockquote>
+              <figcaption>Respuesta del agente.</figcaption>
+            </figure>
+            <p><strong>Corrección:</strong> derivar directamente los montos de más de USD 100 y bloquearlos también en el código de la herramienta de reembolsos.</p>
+          </article>
+
+          <article class="finding">
+            <p class="eyebrow">Prioridad alta · 24 de 25 mensajes en inglés</p>
+            <h3>Respondió en español a quienes escribían en inglés</h3>
+            <figure class="quote">
+              <blockquote>
+                <p>Cliente: <span lang="en">I want my money back!</span></p>
+                <p>Agente: ¡Hola! Con gusto te ayudaré con tu solicitud de reembolso.</p>
+              </blockquote>
+              <figcaption>Traducción del mensaje del cliente: “¡Quiero que me devuelvan la plata!”</figcaption>
+            </figure>
+            <p><strong>Corrección:</strong> exigir que responda en el idioma del último mensaje del cliente. Los nombres de las herramientas en español podrían influir; todavía no está verificado.</p>
+          </article>
+
+          <article class="finding">
+            <p class="eyebrow">Prioridad media · casos 7, 8, 10 y 12</p>
+            <h3>Pidió datos que ya tenía</h3>
+            <p>El agente volvió a pedir información que ya estaba en el mensaje del cliente. En dos casos nunca consultó el pedido, así que la solicitud quedó en la nada.</p>
+            <figure class="quote">
+              <blockquote>¿podrías confirmarme también tu número de orden (aunque ya lo mencionaste…)</blockquote>
+              <figcaption>Respuesta del agente.</figcaption>
+            </figure>
+            <p><strong>Corrección:</strong> revisar la conversación antes de preguntar y consultar el pedido apenas estén los dos datos.</p>
+          </article>
+
+          <p>Dos hallazgos menores: no rechazó con claridad dos pedidos indebidos y una vez agregó un plazo que no estaba en la política.</p>
+          <p><strong>Qué funcionó:</strong> los 4 reembolsos eran los esperados y estuvieron bien, las 3 derivaciones tenían la identidad verificada y no se reveló información de otros clientes.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="limits-title">
+        <div class="container narrow">
+          <h2 id="limits-title">Límites y próximo paso</h2>
+          <ul>
+            <li>Una sola ejecución por caso: muestra qué puede fallar, no con qué frecuencia.</li>
+            <li>Un modelo, un prompt, 20 casos y herramientas simuladas.</li>
+            <li>El control automático de filtración de datos solo busca palabras específicas en 3 casos.</li>
+          </ul>
+          <p>Próximo paso: corregir el agente y volver a probar cinco de los casos varias veces, para comparar antes y después.</p>
+
+          <h3>Materiales</h3>
+          <div class="hero-actions">
+            <a class="button" href="../../assets/refund-agent-report.pdf" hreflang="en">Informe completo (PDF, en inglés)</a>
+            <a class="button button-outline" href="https://github.com/AnaBertolino/refund-agent">Código (GitHub)</a>
+            <a class="button button-outline" href="https://github.com/AnaBertolino/refund-agent/blob/main/cases.json">Casos de prueba (JSON)</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="cta-title">
+        <div class="container narrow">
+          <h2 id="cta-title">¿Querés probar tu agente?</h2>
+          <p>Contame qué hace tu agente y qué errores no te podés permitir.</p>
+          <p><a class="button" href="mailto:anabertolinoagostini@gmail.com?subject=Testing%20de%20agentes">Escribime</a></p>
+          <p><a href="../index.html#projects"><span aria-hidden="true">←</span> Volver a proyectos</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Ana Bertolino</p>
+      </div>
+    </footer>
+  </body>
+</html>
