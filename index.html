@@ -2,18 +2,19 @@
 <!--
   index.html = el ESQUELETO de la página (qué contenido hay y en qué orden).
   El aspecto (colores, tamaños, espacios) vive en css/styles.css.
-  Lo marcado con "TODO" son borradores que Ana tiene que completar.
+  Orden de secciones: Hero (quién soy) → What I do (servicios) → How the sprint works (línea de tiempo)
+  → Work (caso de muestra + experiencia) → About → Contact.
+  Lo marcado con class="placeholder" (borde punteado terracota) es borrador para que Ana revise.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ana Bertolino — Electronic Engineer</title>
-    <meta name="description" content="Portfolio of Ana Bertolino, electronic engineer (FIUBA) with a background in signal processing and machine learning, focused on process automation, IT operations and project management.">
+    <title>Ana Bertolino — AI agent testing &amp; IT automation</title>
+    <meta name="description" content="I test AI customer-support agents for small teams and find their failures before customers do. Electronic engineer (FIUBA). Also: reporting and data analysis automation.">
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
-    <!-- Enlace "saltar al contenido": ayuda a quien navega con teclado o lector de pantalla -->
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -21,8 +22,10 @@
         <a class="brand" href="#top">Ana Bertolino</a>
         <nav aria-label="Main navigation">
           <ul class="nav-list">
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#about">About me</a></li>
+            <li><a href="#services">What I do</a></li>
+            <li><a href="#process">How it works</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -30,37 +33,105 @@
     </header>
 
     <main id="main">
-      <!-- ============ HERO ============ -->
+      <!-- ============ HERO ============
+           Primero quién soy, en una frase. -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="container">
           <p class="eyebrow">Electronic engineer · FIUBA</p>
           <h1 id="hero-title">Hi, I'm <span class="highlight">Ana Bertolino</span>.</h1>
-          <!-- TODO: Ana to review this positioning line (draft) -->
-          <p class="lead placeholder">
-            I'm an electronic engineer looking for hands-on experience. I offer my work to automate
-            processes, control inventory and support projects that matter to your team.
+          <p class="lead">
+            I help small teams make their AI agents and IT processes work reliably:
+            I test what breaks and automate what's manual.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#projects">See my projects</a>
-            <a class="button button-outline" href="#contact">Get in touch</a>
+            <a class="button" href="#services">What I do</a>
+            <a class="button button-outline" href="#contact">Email me</a>
           </div>
         </div>
       </section>
 
-      <!-- ============ PROJECTS ============ -->
-      <section class="section" id="projects" aria-labelledby="projects-title">
+      <!-- ============ WHAT I DO: SERVICIOS ============
+           Dos servicios al mismo nivel; el sprint es el principal (tarjeta más ancha y con borde terracota). -->
+      <section class="section section-alt" id="services" aria-labelledby="services-title">
         <div class="container">
-          <h2 id="projects-title">Projects</h2>
-          <p class="section-intro">A selection of things I've worked on.</p>
+          <h2 id="services-title">What I do</h2>
+          <p class="section-intro">Two ways I can help your team.</p>
+
+          <div class="services">
+            <article class="service service-main">
+              <p class="card-label">Main service · 2 weeks</p>
+              <h3>AI Agent Quality Sprint</h3>
+              <p class="service-hook">Your AI support agent fails in ways you haven't seen yet. I find them first.</p>
+              <p>I run realistic conversations against your agent, find what breaks and hand you a prioritized list of fixes, before your customers run into them. You get:</p>
+              <ol class="deliverables-list">
+                <li><strong>A test suite for your agent.</strong> Conversations built around your policies and edge cases, reusable every time you change it.</li>
+                <li><strong>Failures, ranked by risk.</strong> Real examples from the conversations, ordered by how much each could cost you, and how to fix it.</li>
+                <li><strong>A dashboard that keeps tracking.</strong> Rerun the tests after each change and see whether the agent got better or worse.</li>
+              </ol>
+              <a class="card-link" href="projects/refund-agent.html">See a sample case <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="service">
+              <p class="card-label">Also</p>
+              <h3>Reporting &amp; IT process automation</h3>
+              <p>Weekly reports built by hand, repetitive IT tasks, data nobody looks at. I automate them and turn them into dashboards your team actually uses.</p>
+              <ul class="tags" aria-label="Tools">
+                <li>Python</li>
+                <li>Power BI</li>
+                <li>Power Automate</li>
+              </ul>
+              <a class="card-link" href="#contact">Tell me about your process <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW IT WORKS: LÍNEA DE TIEMPO ============
+           TODO Ana: etapas y días en borrador, confirmalos o cambialos. -->
+      <section class="section" id="process" aria-labelledby="process-title">
+        <div class="container">
+          <h2 id="process-title">How the sprint works</h2>
+          <p class="section-intro">From first email to final report, in about two weeks.</p>
+
+          <ol class="timeline">
+            <li>
+              <span class="timeline-when">Day 1</span>
+              <h3>Kickoff</h3>
+              <p>We go over your agent, your policies and what worries you most. You give me access to a test environment.</p>
+            </li>
+            <li>
+              <span class="timeline-when">Days 2–4</span>
+              <h3>Test design</h3>
+              <p>I write the test conversations and the rules for what counts as a pass or a fail. You review them.</p>
+            </li>
+            <li>
+              <span class="timeline-when">Days 5–8</span>
+              <h3>Testing and analysis</h3>
+              <p>I run the tests, review every reply and rank the failures by risk.</p>
+            </li>
+            <li>
+              <span class="timeline-when">Days 9–10</span>
+              <h3>Delivery</h3>
+              <p>You get the report, the test suite and the dashboard, plus a walkthrough by email or video.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <h2 id="projects-title">Work</h2>
+          <p class="section-intro">A full sample case, plus experience from my current job described in general terms, since that work is confidential.</p>
 
           <div class="card-grid">
             <!--
               CÓMO AGREGAR UN PROYECTO: copiá un bloque <article class="card"> ... </article>
               completo, pegalo debajo del último y cambiá los textos.
             -->
-
             <article class="card card-featured">
-              <h3>Testing an AI refund agent <span class="card-note">(sample project)</span></h3>
+              <p class="card-label">Sample case</p>
+              <h3>Testing an AI refund agent</h3>
               <p>20 test conversations with a demo agent and fictional data. It issued no wrong refunds, but once offered one above its limit and often replied in the wrong language.</p>
               <ul class="tags" aria-label="Topics and tools">
                 <li>AI agent testing</li>
@@ -70,114 +141,70 @@
               <a class="card-link" href="projects/refund-agent.html">View case study <span aria-hidden="true">→</span><span class="visually-hidden"> about testing an AI refund agent</span></a>
             </article>
 
+            <!-- TODO Ana: revisá estos textos; son genéricos a propósito y no inventan resultados. -->
             <article class="card">
-              <h3>Technical Troubleshooting Agent <span class="card-note">(low-code)</span></h3>
-              <!-- TODO: Ana to complete -->
-              <p class="placeholder">Draft description: a short summary of what this project is and what problem it addresses.</p>
-              <ul class="tags" aria-label="Role and tools">
-                <li>Role: TODO</li>
-                <li>Tools: TODO</li>
-              </ul>
-              <a class="card-link" href="#projects">Details <span aria-hidden="true">→</span><span class="visually-hidden"> about Technical Troubleshooting Agent</span></a>
-            </article>
-
-            <article class="card">
-              <h3>Support Documentation Agent <span class="card-note">(low-code)</span></h3>
-              <!-- TODO: Ana to complete -->
-              <p class="placeholder">Draft description: a short summary of what this project is and what problem it addresses.</p>
-              <ul class="tags" aria-label="Role and tools">
-                <li>Role: TODO</li>
-                <li>Tools: TODO</li>
-              </ul>
-              <a class="card-link" href="#projects">Details <span aria-hidden="true">→</span><span class="visually-hidden"> about Support Documentation Agent</span></a>
-            </article>
-
-            <article class="card">
-              <h3>New PC Inventory — Project Management</h3>
-              <!-- TODO: Ana to complete -->
-              <p class="placeholder">Draft description: a short summary of the scope of the project and how it was organized.</p>
-              <ul class="tags" aria-label="Role and tools">
-                <li>Role: TODO</li>
-                <li>Tools: TODO</li>
-              </ul>
-              <a class="card-link" href="#projects">Details <span aria-hidden="true">→</span><span class="visually-hidden"> about New PC Inventory</span></a>
-            </article>
-
-            <article class="card card-featured">
-              <h3>Contactless vital sign monitoring with UWB radar</h3>
-              <!-- Proyecto de tesis. Texto basado solo en lo que Ana contó; TODO: Ana to refine -->
-              <p class="placeholder">My thesis research: processing ultra-wideband (UWB) radar signals, using Kalman filters and machine learning to estimate vital signs without contact.</p>
+              <p class="card-label">Professional experience</p>
+              <h3>Technical troubleshooting agent</h3>
+              <p class="placeholder">Built a low-code AI agent that guides users through common technical problems step by step, so simple issues get solved without a support ticket.</p>
               <ul class="tags" aria-label="Topics">
-                <li>UWB radar</li>
-                <li>Signal processing</li>
-                <li>Kalman filters</li>
-                <li>Machine learning</li>
+                <li>Low-code</li>
+                <li>AI agents</li>
+                <li>IT support</li>
               </ul>
-              <a class="card-link" href="#projects">Details <span aria-hidden="true">→</span><span class="visually-hidden"> about the UWB radar thesis</span></a>
             </article>
 
             <article class="card">
-              <h3>Stakeholder for an AI End-User Support Agent</h3>
-              <!-- TODO: Ana to complete -->
-              <p class="placeholder">Draft description: a short summary of my role as stakeholder and what I contributed.</p>
-              <ul class="tags" aria-label="Role and tools">
-                <li>Role: TODO</li>
-                <li>Tools: TODO</li>
+              <p class="card-label">Professional experience</p>
+              <h3>Support documentation agent</h3>
+              <p class="placeholder">Built a low-code AI agent that helps the support team find and use internal documentation, instead of searching through scattered files.</p>
+              <ul class="tags" aria-label="Topics">
+                <li>Low-code</li>
+                <li>AI agents</li>
+                <li>Knowledge base</li>
               </ul>
-              <a class="card-link" href="#projects">Details <span aria-hidden="true">→</span><span class="visually-hidden"> about the AI End-User Support Agent</span></a>
             </article>
 
             <article class="card">
-              <h3>Automated Hardware Alerts for Meeting Rooms</h3>
-              <!-- TODO: Ana to complete -->
-              <p class="placeholder">Draft description: a short summary of what gets monitored and how alerts are delivered.</p>
-              <ul class="tags" aria-label="Role and tools">
-                <li>Role: TODO</li>
-                <li>Tools: TODO</li>
+              <p class="card-label">Professional experience</p>
+              <h3>Testing an AI end-user support agent</h3>
+              <p class="placeholder">Acted as stakeholder for an AI agent serving end users: tested its answers, reported failures and helped decide what it needed before going live.</p>
+              <ul class="tags" aria-label="Topics">
+                <li>AI agent testing</li>
+                <li>Stakeholder</li>
+                <li>End-user support</li>
               </ul>
-              <a class="card-link" href="#projects">Details <span aria-hidden="true">→</span><span class="visually-hidden"> about Automated Hardware Alerts</span></a>
             </article>
           </div>
         </div>
       </section>
 
       <!-- ============ ABOUT ME ============ -->
-      <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <section class="section" id="about" aria-labelledby="about-title">
         <div class="container about-grid">
-          <!--
-            FOTO: guardá tu foto como assets/profile.jpg y reemplazá el div de abajo por:
-            <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Ana Bertolino" width="320" height="320">
-          -->
-          <div class="photo-placeholder" role="img" aria-label="Photo of Ana coming soon">
-            <span>Photo<br>coming soon</span>
-          </div>
+          <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Ana Bertolino" width="640" height="640">
 
           <div>
             <h2 id="about-title">About me</h2>
-            <!-- TODO: Ana to rewrite in her own words (draft) -->
-            <p class="placeholder">I'm an electronic engineer from FIUBA. My background is in signal processing, Kalman filters and machine learning.</p>
-            <p class="placeholder">I'm interested in automation, IT operations and project management, and I enjoy turning messy manual processes into simple, reliable ones.</p>
+            <!-- TODO Ana: reescribí en tus palabras si querés -->
+            <p class="placeholder">I'm Ana, an electronic engineer from FIUBA (University of Buenos Aires), based in Buenos Aires. In my day job I build and test AI agents for technical support and automate reports and processes.</p>
+            <p class="placeholder">My thesis research used signal processing, Kalman filters and machine learning to estimate vital signs with UWB radar. That taught me to measure things carefully, which is what I bring to testing AI agents: clear criteria, real examples and results you can check.</p>
           </div>
         </div>
       </section>
 
       <!-- ============ CONTACT ============ -->
-      <section class="section" id="contact" aria-labelledby="contact-title">
+      <section class="section section-alt" id="contact" aria-labelledby="contact-title">
         <div class="container">
-          <h2 id="contact-title">Contact</h2>
-          <p class="section-intro">The best way to reach me is by email.</p>
+          <h2 id="contact-title">Let's talk</h2>
+          <p class="section-intro">Tell me what your agent does and what worries you about it. I reply within 24 hours.</p>
           <p>
-            <a class="button" href="mailto:anabertolinoagostini@gmail.com">anabertolinoagostini@gmail.com</a>
+            <a class="button" href="mailto:anabertolinoagostini@gmail.com?subject=AI%20agent%20testing">anabertolinoagostini@gmail.com</a>
           </p>
-
-          <!-- TODO: Ana to complete. Cuando tengas los enlaces, sacá las marcas de comentario y poné tu URL real.
           <ul class="social-list">
-            <li><a href="https://www.linkedin.com/in/TU-USUARIO">LinkedIn</a></li>
-            <li><a href="https://github.com/TU-USUARIO">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/ana-bertolino-agostini-53a8112b4">LinkedIn</a></li>
+            <li><a href="https://github.com/AnaBertolino">GitHub</a></li>
           </ul>
-          -->
-
-          <!-- VERSIÓN 2: acá iría el formulario de contacto y, en el header, el selector de idioma. -->
+          <!-- VERSIÓN 2: botón para agendar una llamada, formulario y selector de idioma. -->
         </div>
       </section>
     </main>
