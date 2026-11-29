@@ -93,3 +93,18 @@ Conviene mover la carpeta del proyecto **fuera de OneDrive** (por ejemplo a `C:\
 `projects/refund-agent.html` es la página del proyecto de muestra; se llega desde la primera tarjeta de Projects. Usa el mismo `css/styles.css` (los estilos nuevos están al final).
 
 La página no muestra borradores. El informe está en `assets/refund-agent-report.pdf`; el código y los casos se enlazan a la rama `main` del repo `refund-agent`, así que `agent-v1` tiene que estar unida a `main` antes de publicar. Para sumar más adelante: un video y unas líneas tuyas sobre por qué hiciste el proyecto. La sección "How AI was used" dice quién hizo cada cosa, incluida la revisión de las respuestas: actualizala si eso cambia.
+
+## 9. Idiomas: inglés y español
+
+Cada página existe dos veces, y el botón **EN / ES** del encabezado es un enlace entre las dos. No usa JavaScript.
+
+| Inglés | Español | Dirección en español |
+|---|---|---|
+| `index.html` | `es/index.html` | anabertolino.com/es/ |
+| `projects/refund-agent.html` | `es/projects/refund-agent.html` | anabertolino.com/es/projects/refund-agent.html |
+
+- Los estilos, la foto y el PDF son **compartidos**: se cambian una sola vez.
+- Los textos **no**: si editás uno en inglés, editalo también en `es/`.
+- En las páginas de `es/` las rutas llevan `../` de más, porque están una carpeta más adentro.
+- Esta sección reemplaza lo dicho antes sobre el selector de idioma como pendiente de la versión 2.
+

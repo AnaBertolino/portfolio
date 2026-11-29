@@ -85,6 +85,19 @@ a:focus-visible, .button:focus-visible {
 .nav-list { display: flex; flex-wrap: wrap; gap: var(--space-md); list-style: none; margin: 0; padding: 0; }
 .nav-list a { color: var(--color-text); text-decoration: none; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
 .nav-list a:hover { border-bottom-color: var(--color-pop); }
+.header-inner nav { margin-left: auto; } /* empuja menú y selector hacia la derecha */
+
+/* Selector de idioma EN / ES: el idioma actual queda "relleno" */
+.lang-switch { display: flex; border: 2px solid var(--color-accent-dark); border-radius: 999px; overflow: hidden; }
+.lang-switch a { padding: 0.15rem 0.75rem; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.lang-switch a:hover { background: var(--color-accent-soft); }
+.lang-switch a[aria-current="true"] { background: var(--color-accent-dark); color: var(--color-on-accent); }
+.lang-switch a:focus-visible { outline-offset: -4px; }
+.lang-switch a[aria-current="true"]:focus-visible { outline-color: var(--color-pop-soft); }
+/* En pantallas angostas: nombre y selector arriba, menú abajo */
+@media (max-width: 48rem) {
+  .header-inner nav { order: 1; width: 100%; }
+}
 
 /* ---------- Hero ---------- */
 .hero { padding-block: var(--space-xl) var(--space-lg); }

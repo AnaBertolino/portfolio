@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  es/index.html = versión en ESPAÑOL de ../index.html. Si cambiás un texto allá, cambialo acá.
+  index.html = el ESQUELETO de la página (qué contenido hay y en qué orden).
+  El aspecto (colores, tamaños, espacios) vive en css/styles.css.
+  Orden de secciones: Hero (quién soy) → What I do (servicios) → How the sprint works (línea de tiempo)
+  → Work (caso de muestra + experiencia) → About → Contact.
+  Lo marcado con class="placeholder" (borde punteado terracota) es borrador para que Ana revise.
+-->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ana Bertolino — Testing de agentes de IA y automatización IT</title>
+    <meta name="description" content="Pruebo agentes de IA de atención al cliente para equipos chicos y encuentro sus fallas antes que los clientes. Ingeniera electrónica (FIUBA). También automatizo reportes y análisis de datos.">
+    <link rel="alternate" hreflang="en" href="https://anabertolino.com/">
+    <link rel="alternate" hreflang="es" href="https://anabertolino.com/es/">
+    <link rel="stylesheet" href="../css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">Ana Bertolino</a>
+        <nav aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="#services">Qué hago</a></li>
+            <li><a href="#process">Cómo trabajo</a></li>
+            <li><a href="#projects">Proyectos</a></li>
+            <li><a href="#about">Sobre mí</a></li>
+            <li><a href="#contact">Contacto</a></li>
+          </ul>
+        </nav>
+        <!-- Selector de idioma: cada opción es un enlace a la misma página en el otro idioma -->
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <a href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a href="index.html" lang="es" hreflang="es" aria-label="Español" aria-current="true">ES</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============
+           Primero quién soy, en una frase. -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="eyebrow">Ingeniera electrónica · FIUBA</p>
+          <h1 id="hero-title">Hola, soy <span class="highlight">Ana Bertolino</span>.</h1>
+          <p class="lead">
+            Ayudo a equipos chicos a que sus agentes de IA y procesos de IT funcionen de forma confiable:
+            pruebo lo que falla y automatizo lo manual.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#services">Qué hago</a>
+            <a class="button button-outline" href="#contact">Escribime</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHAT I DO: SERVICIOS ============
+           Dos servicios al mismo nivel; el sprint es el principal (tarjeta más ancha y con borde terracota). -->
+      <section class="section section-alt" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <h2 id="services-title">Qué hago</h2>
+          <p class="section-intro">Dos formas en las que puedo ayudar a tu equipo.</p>
+
+          <div class="services">
+            <article class="service service-main">
+              <p class="card-label">Servicio principal · 2 semanas</p>
+              <h3>Sprint de Calidad de Agentes</h3>
+              <p class="service-hook">Tu agente de soporte con IA falla de maneras que todavía no viste. Yo las encuentro primero.</p>
+              <p>Pongo a prueba tu agente con conversaciones realistas, encuentro lo que falla y te entrego una lista priorizada de correcciones, antes de que tus clientes se topen con esos errores. Recibís:</p>
+              <ol class="deliverables-list">
+                <li><strong>Un set de pruebas para tu agente.</strong> Conversaciones armadas según tus políticas y casos límite, reutilizables cada vez que lo modifiques.</li>
+                <li><strong>Fallas ordenadas por riesgo.</strong> Ejemplos reales de las conversaciones, ordenados según cuánto te podría costar cada falla, y cómo corregirla.</li>
+                <li><strong>Un tablero de seguimiento.</strong> Volvé a correr las pruebas después de cada cambio y mirá si el agente mejoró o empeoró.</li>
+              </ol>
+              <a class="card-link" href="projects/refund-agent.html">Ver un caso de ejemplo <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="service">
+              <p class="card-label">También</p>
+              <h3>Automatización de reportes y procesos IT</h3>
+              <p>Reportes semanales armados a mano, tareas de IT repetitivas, datos que nadie mira. Los automatizo y los convierto en tableros que tu equipo realmente usa.</p>
+              <ul class="tags" aria-label="Herramientas">
+                <li>Python</li>
+                <li>Power BI</li>
+                <li>Power Automate</li>
+              </ul>
+              <a class="card-link" href="#contact">Contame sobre tu proceso <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW IT WORKS: LÍNEA DE TIEMPO ============
+           TODO Ana: etapas y días en borrador, confirmalos o cambialos. -->
+      <section class="section" id="process" aria-labelledby="process-title">
+        <div class="container">
+          <h2 id="process-title">Cómo es el sprint</h2>
+          <p class="section-intro">Del primer mail al informe final, en unas dos semanas.</p>
+
+          <ol class="timeline">
+            <li>
+              <span class="timeline-when">Día 1</span>
+              <h3>Reunión inicial</h3>
+              <p>Repasamos tu agente, tus políticas y lo que más te preocupa. Me das acceso a un entorno de prueba.</p>
+            </li>
+            <li>
+              <span class="timeline-when">Días 2–4</span>
+              <h3>Diseño de pruebas</h3>
+              <p>Escribo las conversaciones de prueba y los criterios para aprobar o fallar. Vos los revisás.</p>
+            </li>
+            <li>
+              <span class="timeline-when">Días 5–8</span>
+              <h3>Pruebas y análisis</h3>
+              <p>Corro las pruebas, reviso cada respuesta y ordeno las fallas por riesgo.</p>
+            </li>
+            <li>
+              <span class="timeline-when">Días 9–10</span>
+              <h3>Entrega</h3>
+              <p>Recibís el informe, el set de pruebas y el tablero, con una explicación por mail o en video.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <h2 id="projects-title">Proyectos</h2>
+          <p class="section-intro">Un caso de ejemplo completo, más experiencia de mi trabajo actual descripta en términos generales porque es confidencial.</p>
+
+          <div class="card-grid">
+            <!--
+              CÓMO AGREGAR UN PROYECTO: copiá un bloque <article class="card"> ... </article>
+              completo, pegalo debajo del último y cambiá los textos.
+            -->
+            <article class="card card-featured">
+              <p class="card-label">Caso de ejemplo</p>
+              <h3>Testing de un agente de reembolsos con IA</h3>
+              <p>20 conversaciones de prueba con un agente de demostración y datos ficticios. No emitió reembolsos incorrectos, pero una vez ofreció uno por encima de su límite y muchas veces respondió en el idioma equivocado.</p>
+              <ul class="tags" aria-label="Temas y herramientas">
+                <li>Testing de agentes de IA</li>
+                <li>Python</li>
+                <li>Gemini API</li>
+              </ul>
+              <a class="card-link" href="projects/refund-agent.html">Ver el caso <span aria-hidden="true">→</span><span class="visually-hidden"> sobre el testing de un agente de reembolsos</span></a>
+            </article>
+
+            <!-- TODO Ana: revisá estos textos; son genéricos a propósito y no inventan resultados. -->
+            <article class="card">
+              <p class="card-label">Experiencia profesional</p>
+              <h3>Agente de resolución de problemas técnicos</h3>
+              <p class="placeholder">Desarrollé un agente de IA low-code que guía paso a paso a los usuarios ante problemas técnicos comunes, para resolver casos simples sin abrir un ticket de soporte.</p>
+              <ul class="tags" aria-label="Temas">
+                <li>Low-code</li>
+                <li>Agentes de IA</li>
+                <li>Soporte IT</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <p class="card-label">Experiencia profesional</p>
+              <h3>Agente de documentación de soporte</h3>
+              <p class="placeholder">Desarrollé un agente de IA low-code que ayuda al equipo de soporte a encontrar y usar la documentación interna, sin tener que buscar entre archivos dispersos.</p>
+              <ul class="tags" aria-label="Temas">
+                <li>Low-code</li>
+                <li>Agentes de IA</li>
+                <li>Base de conocimiento</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <p class="card-label">Experiencia profesional</p>
+              <h3>Testing de un agente de soporte al usuario final</h3>
+              <p class="placeholder">Participé como stakeholder de un agente de IA para usuarios finales: probé sus respuestas, reporté fallas y ayudé a definir qué necesitaba antes de salir a producción.</p>
+              <ul class="tags" aria-label="Temas">
+                <li>Testing de agentes de IA</li>
+                <li>Stakeholder</li>
+                <li>Soporte al usuario</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ME ============ -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <img class="profile-photo" src="../assets/profile.jpg" alt="Retrato de Ana Bertolino" width="640" height="640">
+
+          <div>
+            <h2 id="about-title">Sobre mí</h2>
+            <!-- TODO Ana: reescribí en tus palabras si querés -->
+            <p class="placeholder">Soy Ana, ingeniera electrónica de FIUBA (Universidad de Buenos Aires) y vivo en Buenos Aires. En mi trabajo actual desarrollo y pruebo agentes de IA para soporte técnico y automatizo reportes y procesos.</p>
+            <p class="placeholder">En la investigación de mi tesis usé procesamiento de señales, filtros de Kalman y machine learning para estimar signos vitales con radar UWB. Eso me enseñó a medir con cuidado, y es lo que aporto al probar agentes de IA: criterios claros, ejemplos reales y resultados verificables.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <h2 id="contact-title">Hablemos</h2>
+          <p class="section-intro">Contame qué hace tu agente y qué te preocupa de él. Respondo dentro de las 24 horas.</p>
+          <p>
+            <a class="button" href="mailto:anabertolinoagostini@gmail.com?subject=Testing%20de%20agentes%20de%20IA">anabertolinoagostini@gmail.com</a>
+          </p>
+          <ul class="social-list">
+            <li><a href="https://www.linkedin.com/in/ana-bertolino-agostini-53a8112b4">LinkedIn</a></li>
+            <li><a href="https://github.com/AnaBertolino">GitHub</a></li>
+          </ul>
+          <!-- VERSIÓN 2: botón para agendar una llamada, formulario y etc. -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Ana Bertolino</p>
+      </div>
+    </footer>
+  </body>
+</html>
