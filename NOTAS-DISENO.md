@@ -87,3 +87,9 @@ Todo está en una rama aparte llamada `diseno-v1`; `main` (lo que está publicad
 ## 7. Consejo: sacá el proyecto de OneDrive
 
 Conviene mover la carpeta del proyecto **fuera de OneDrive** (por ejemplo a `C:\Proyectos\portfolio`). OneDrive sincroniza archivos en segundo plano y puede chocar con Git (archivos bloqueados, conflictos, la carpeta `.git` corrompida). Git ya es tu sistema de respaldo y versiones, así que no necesitás las dos cosas a la vez.
+
+## 8. Página de caso: agente de reembolsos
+
+`projects/refund-agent.html` es la página del proyecto de muestra; se llega desde la primera tarjeta de Projects. Usa el mismo `css/styles.css` (los estilos nuevos están al final).
+
+La página no muestra borradores. El informe está en `assets/refund-agent-report.pdf`; el código y los casos se enlazan a la rama `main` del repo `refund-agent`, así que `agent-v1` tiene que estar unida a `main` antes de publicar. Para sumar más adelante: un video y unas líneas tuyas sobre por qué hiciste el proyecto. La sección "How AI was used" dice quién hizo cada cosa, incluida la revisión de las respuestas: actualizala si eso cambia.
