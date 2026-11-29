@@ -2,7 +2,7 @@
 <!--
   index.html = el ESQUELETO de la página (qué contenido hay y en qué orden).
   El aspecto (colores, tamaños, espacios) vive en css/styles.css.
-  Orden de secciones: Hero → Offer (qué recibís) → How it works (línea de tiempo)
+  Orden de secciones: Hero (quién soy) → What I do (servicios) → How the sprint works (línea de tiempo)
   → Work (caso de muestra + experiencia) → About → Contact.
   Lo marcado con class="placeholder" (borde punteado terracota) es borrador para que Ana revise.
 -->
@@ -10,7 +10,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ana Bertolino — AI Agent Quality Sprint</title>
+    <title>Ana Bertolino — AI agent testing &amp; IT automation</title>
     <meta name="description" content="I test AI customer-support agents for small teams and find their failures before customers do. Electronic engineer (FIUBA). Also: reporting and data analysis automation.">
     <link rel="stylesheet" href="css/styles.css">
   </head>
@@ -22,7 +22,7 @@
         <a class="brand" href="#top">Ana Bertolino</a>
         <nav aria-label="Main navigation">
           <ul class="nav-list">
-            <li><a href="#offer">Offer</a></li>
+            <li><a href="#services">What I do</a></li>
             <li><a href="#process">How it works</a></li>
             <li><a href="#projects">Work</a></li>
             <li><a href="#about">About</a></li>
@@ -34,55 +34,54 @@
 
     <main id="main">
       <!-- ============ HERO ============
-           Habla del problema del cliente, no de mi título. -->
+           Primero quién soy, en una frase. -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="container">
-          <p class="eyebrow">AI Agent Quality Sprint</p>
-          <h1 id="hero-title">Your AI support agent fails in ways you haven't seen yet. <span class="highlight">I find them first.</span></h1>
+          <p class="eyebrow">Electronic engineer · FIUBA</p>
+          <h1 id="hero-title">Hi, I'm <span class="highlight">Ana Bertolino</span>.</h1>
           <p class="lead">
-            I test AI customer-support agents for small teams: I run realistic conversations, find what breaks
-            and hand you a prioritized list of fixes, before your customers run into them.
+            I help small teams make their AI agents and IT processes work reliably:
+            I test what breaks and automate what's manual.
           </p>
           <div class="hero-actions">
-            <a class="button" href="projects/refund-agent.html">See a sample case</a>
+            <a class="button" href="#services">What I do</a>
             <a class="button button-outline" href="#contact">Email me</a>
           </div>
         </div>
       </section>
 
-      <!-- ============ OFFER: QUÉ RECIBÍS ============ -->
-      <section class="section section-alt" id="offer" aria-labelledby="offer-title">
+      <!-- ============ WHAT I DO: SERVICIOS ============
+           Dos servicios al mismo nivel; el sprint es el principal (tarjeta más ancha y con borde terracota). -->
+      <section class="section section-alt" id="services" aria-labelledby="services-title">
         <div class="container">
-          <h2 id="offer-title">What you get in 2 weeks</h2>
-          <p class="section-intro">A focused sprint with three concrete deliverables.</p>
+          <h2 id="services-title">What I do</h2>
+          <p class="section-intro">Two ways I can help your team.</p>
 
-          <div class="deliverables">
-            <article class="deliverable">
-              <span class="deliverable-num" aria-hidden="true">01</span>
-              <h3>A test suite for your agent</h3>
-              <p>Realistic conversations built around your policies and edge cases: angry customers, odd requests, limits, other languages. Reusable every time you change the agent.</p>
+          <div class="services">
+            <article class="service service-main">
+              <p class="card-label">Main service · 2 weeks</p>
+              <h3>AI Agent Quality Sprint</h3>
+              <p class="service-hook">Your AI support agent fails in ways you haven't seen yet. I find them first.</p>
+              <p>I run realistic conversations against your agent, find what breaks and hand you a prioritized list of fixes, before your customers run into them. You get:</p>
+              <ol class="deliverables-list">
+                <li><strong>A test suite for your agent.</strong> Conversations built around your policies and edge cases, reusable every time you change it.</li>
+                <li><strong>Failures, ranked by risk.</strong> Real examples from the conversations, ordered by how much each could cost you, and how to fix it.</li>
+                <li><strong>A dashboard that keeps tracking.</strong> Rerun the tests after each change and see whether the agent got better or worse.</li>
+              </ol>
+              <a class="card-link" href="projects/refund-agent.html">See a sample case <span aria-hidden="true">→</span></a>
             </article>
-            <article class="deliverable">
-              <span class="deliverable-num" aria-hidden="true">02</span>
-              <h3>Failures, ranked by risk</h3>
-              <p>A clear report of what went wrong, with real examples from the conversations, ordered by how much each failure could cost you, and how to fix it.</p>
-            </article>
-            <article class="deliverable">
-              <span class="deliverable-num" aria-hidden="true">03</span>
-              <h3>A dashboard that keeps tracking</h3>
-              <p>Results in a simple dashboard, so you can rerun the tests after each change and see whether the agent got better or worse.</p>
-            </article>
-          </div>
 
-          <!-- Servicio secundario -->
-          <div class="also">
-            <h3>Also: reporting and data analysis automation</h3>
-            <p>If your team builds the same reports by hand every week, I can automate them and turn the data into dashboards you can actually use.</p>
-            <ul class="tags" aria-label="Tools">
-              <li>Python</li>
-              <li>Power BI</li>
-              <li>Power Automate</li>
-            </ul>
+            <article class="service">
+              <p class="card-label">Also</p>
+              <h3>Reporting &amp; IT process automation</h3>
+              <p>Weekly reports built by hand, repetitive IT tasks, data nobody looks at. I automate them and turn them into dashboards your team actually uses.</p>
+              <ul class="tags" aria-label="Tools">
+                <li>Python</li>
+                <li>Power BI</li>
+                <li>Power Automate</li>
+              </ul>
+              <a class="card-link" href="#contact">Tell me about your process <span aria-hidden="true">→</span></a>
+            </article>
           </div>
         </div>
       </section>
@@ -91,7 +90,7 @@
            TODO Ana: etapas y días en borrador, confirmalos o cambialos. -->
       <section class="section" id="process" aria-labelledby="process-title">
         <div class="container">
-          <h2 id="process-title">How it works</h2>
+          <h2 id="process-title">How the sprint works</h2>
           <p class="section-intro">From first email to final report, in about two weeks.</p>
 
           <ol class="timeline">
