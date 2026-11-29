@@ -92,11 +92,4 @@ Conviene mover la carpeta del proyecto **fuera de OneDrive** (por ejemplo a `C:\
 
 `projects/refund-agent.html` es la página del proyecto de muestra; se llega desde la primera tarjeta de Projects. Usa el mismo `css/styles.css` (los estilos nuevos están al final).
 
-Pendientes en esa página (buscá `placeholder` y `TODO`):
-
-1. Confirmar la revisión de las respuestas y reemplazar el aviso "Preliminary".
-2. Escribir por qué hiciste el proyecto y qué aprendiste.
-3. Enlace al informe en PDF (`assets/refund-agent-report.pdf`).
-4. Enlace al código, después de hacer público el repo `refund-agent`.
-5. Enlace al video.
-
+La página no muestra borradores. Para sumar más adelante: enlace al informe en PDF, al código (cuando el repo `refund-agent` sea público), a un video y unas líneas tuyas sobre por qué hiciste el proyecto. La sección "How AI was used" dice quién hizo cada cosa, incluida la revisión de las respuestas: actualizala si eso cambia.

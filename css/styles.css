@@ -169,5 +169,4 @@ th, td { border: 1px solid var(--color-border); padding: var(--space-xs); text-a
 .quote blockquote { margin: 0 0 var(--space-xs); font-style: italic; }
 .quote blockquote p { margin: 0 0 var(--space-xs); }
 .quote figcaption { color: var(--color-text-muted); font-size: 0.9rem; }
-li.placeholder { margin-bottom: var(--space-xs); }
 @media (min-width: 40rem) { .stats { grid-template-columns: repeat(4, 1fr); } }
