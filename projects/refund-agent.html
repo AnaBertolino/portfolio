@@ -35,6 +35,8 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="case-title">
+        <!-- Formas de tinta decorativas: solo se ven en pantallas anchas -->
+        <div class="hero-shapes" aria-hidden="true"><span class="shape-sun"></span><span class="shape-half"></span></div>
         <div class="container narrow">
           <p class="eyebrow">Sample project · AI agent testing</p>
           <h1 id="case-title">Testing an AI refund agent</h1>
@@ -48,7 +50,7 @@
           <h2 id="results-title">Results</h2>
           <ul class="stats">
             <li><strong>20</strong> test conversations</li>
-            <li><strong>0</strong> wrong refunds issued</li>
+            <li><strong class="mark-circle">0</strong> wrong refunds issued</li>
             <li><strong>3</strong> failed on actions</li>
             <li><strong>2</strong> passed with no remarks</li>
           </ul>
