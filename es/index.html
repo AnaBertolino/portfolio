@@ -5,7 +5,7 @@
   El aspecto (colores, tamaños, espacios) vive en css/styles.css.
   Orden de secciones: Hero (quién soy) → What I do (servicios) → How the sprint works (línea de tiempo)
   → Work (caso de muestra + experiencia) → About → Contact.
-  Lo marcado con class="placeholder" (borde punteado terracota) es borrador para que Ana revise.
+  Lo marcado con class="placeholder" (borde punteado naranja) es borrador para que Ana revise.
 -->
 <html lang="es">
   <head>
@@ -44,22 +44,35 @@
       <!-- ============ HERO ============
            Primero quién soy, en una frase. -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="container">
-          <p class="eyebrow">Ingeniera electrónica · FIUBA</p>
-          <h1 id="hero-title">Hola, soy <span class="highlight">Ana Bertolino</span>.</h1>
-          <p class="lead">
-            Ayudo a equipos chicos a que sus agentes de IA y procesos de IT funcionen de forma confiable:
-            pruebo lo que falla y automatizo lo manual.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="#services">Qué hago</a>
-            <a class="button button-outline" href="#contact">Escribime</a>
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">Ingeniera electrónica · FIUBA</p>
+            <h1 id="hero-title"><span class="hello">Hola, soy</span> <span class="highlight">Ana Bertolino</span>.</h1>
+            <p class="lead">
+              Ayudo a equipos chicos a que sus agentes de IA y procesos de IT funcionen de forma confiable:
+              pruebo <span class="mark-circle">lo que falla</span> y automatizo <span class="mark-under">lo manual</span>.
+            </p>
+            <div class="hero-actions has-note">
+              <a class="button" href="#services">Qué hago</a>
+              <a class="button button-outline" href="#contact">Escribime</a>
+              <p class="hand-note note-start" aria-hidden="true">empezá por acá</p>
+            </div>
+          </div>
+
+          <!-- Arte del hero: dos formas de tinta superpuestas y la foto en duotono (decorativo salvo la foto) -->
+          <div class="hero-art">
+            <span class="shape-sun" aria-hidden="true"></span>
+            <span class="shape-half" aria-hidden="true"></span>
+            <figure class="hero-photo">
+              <img src="../assets/profile.jpg" alt="Retrato de Ana Bertolino" width="640" height="640">
+            </figure>
+            <p class="hand-note note-hi" aria-hidden="true">¡hola, soy yo!</p>
           </div>
         </div>
       </section>
 
       <!-- ============ WHAT I DO: SERVICIOS ============
-           Dos servicios al mismo nivel; el sprint es el principal (tarjeta más ancha y con borde terracota). -->
+           Dos servicios al mismo nivel; el sprint es el principal (tarjeta más ancha, con estrella y nota a mano). -->
       <section class="section section-alt" id="services" aria-labelledby="services-title">
         <div class="container">
           <h2 id="services-title">Qué hago</h2>
@@ -67,6 +80,7 @@
 
           <div class="services">
             <article class="service service-main">
+              <p class="hand-note note-main" aria-hidden="true">el principal</p>
               <p class="card-label">Servicio principal · 2 semanas</p>
               <h3>Sprint de Calidad de Agentes</h3>
               <p class="service-hook">Tu agente de soporte con IA falla de maneras que todavía no viste. Yo las encuentro primero.</p>
@@ -101,6 +115,7 @@
           <h2 id="process-title">Cómo es el sprint</h2>
           <p class="section-intro">Del primer mail al informe final, en unas dos semanas.</p>
 
+          <p class="hand-note timeline-note" aria-hidden="true">~2 semanas, de punta a punta</p>
           <ol class="timeline">
             <li>
               <span class="timeline-when">Día 1</span>
@@ -188,14 +203,12 @@
 
       <!-- ============ ABOUT ME ============ -->
       <section class="section" id="about" aria-labelledby="about-title">
-        <div class="container about-grid">
-          <img class="profile-photo" src="../assets/profile.jpg" alt="Retrato de Ana Bertolino" width="640" height="640">
-
+        <div class="container about-text">
           <div>
             <h2 id="about-title">Sobre mí</h2>
             <!-- TODO Ana: reescribí en tus palabras si querés -->
             <p class="placeholder">Soy Ana, ingeniera electrónica de FIUBA (Universidad de Buenos Aires) y vivo en Buenos Aires. En mi trabajo actual desarrollo y pruebo agentes de IA para soporte técnico y automatizo reportes y procesos.</p>
-            <p class="placeholder">En la investigación de mi tesis usé procesamiento de señales, filtros de Kalman y machine learning para estimar signos vitales con radar UWB. Eso me enseñó a medir con cuidado, y es lo que aporto al probar agentes de IA: criterios claros, ejemplos reales y resultados verificables.</p>
+            <p class="placeholder">En la investigación de mi tesis usé procesamiento de señales, filtros de Kalman y machine learning para estimar signos vitales con radar UWB. Eso me enseñó a <span class="mark-under">medir con cuidado</span>, y es lo que aporto al probar agentes de IA: criterios claros, ejemplos reales y resultados verificables.</p>
           </div>
         </div>
       </section>
@@ -204,7 +217,7 @@
       <section class="section section-alt" id="contact" aria-labelledby="contact-title">
         <div class="container">
           <h2 id="contact-title">Hablemos</h2>
-          <p class="section-intro">Contame qué hace tu agente y qué te preocupa de él. Respondo dentro de las 24 horas.</p>
+          <p class="section-intro">Contame qué hace tu agente y qué te preocupa de él. Respondo dentro de las <span class="mark-under">24 horas</span>.</p>
           <p>
             <a class="button" href="mailto:anabertolinoagostini@gmail.com?subject=Testing%20de%20agentes%20de%20IA">anabertolinoagostini@gmail.com</a>
           </p>

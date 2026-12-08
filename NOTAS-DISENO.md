@@ -10,7 +10,8 @@ Tu sitio es "estático": son archivos de texto que el navegador lee y dibuja. No
 |---|---|---|
 | `index.html` | Qué contenido hay (títulos, textos, tarjetas) y en qué orden | El **esqueleto** |
 | `css/styles.css` | Cómo se ve (colores, tamaños, espacios) | La **piel y la ropa** |
-| `assets/` | Imágenes (por ahora vacía; acá va `profile.jpg`) | El **álbum de fotos** |
+| `assets/` | Imágenes y archivos (`profile.jpg`, el PDF del caso) | El **álbum de fotos** |
+| `fonts/` | Las tres tipografías del sitio y sus licencias | La **caja de letras** |
 | `CNAME` | Le dice a GitHub Pages que el sitio vive en anabertolino.com | **No lo toques**: si lo borrás o cambiás, se cae el dominio |
 | `NOTAS-DISENO.md` | Este archivo | — |
 
@@ -20,20 +21,20 @@ Separar contenido (HTML) y aspecto (CSS) es a propósito: podés cambiar toda la
 
 Una **variable CSS** es un nombre que le ponés a un valor para usarlo en muchos lugares. Por ejemplo, `--color-accent-dark: #3d5e46;` significa "el verde oscuro es #3d5e46". Después, en el resto del archivo, se escribe `var(--color-accent-dark)` en vez del código del color. Si cambiás el valor una vez, cambia en toda la página.
 
-Abrí `css/styles.css`: las primeras ~35 líneas son el bloque `:root { ... }`. Ahí están todos los colores, cada uno con un comentario que explica qué controla:
+Abrí `css/styles.css`: el bloque `:root { ... }` (después de las fuentes) tiene todos los colores, cada uno con un comentario que explica qué controla:
 
-- `--color-bg`: fondo general (crema)
-- `--color-surface`: fondo de tarjetas y header
-- `--color-text` y `--color-text-muted`: texto principal y secundario
-- `--color-accent`, `--color-accent-dark`, `--color-accent-soft`: la familia sage green
-- `--color-on-accent`: color del texto sobre los botones oscuros
-- `--color-pop` y `--color-pop-soft`: el "pop" terracota (subrayado del nombre, borde de los borradores, tarjeta de la tesis)
-- `--color-border`: líneas finitas
-- `--color-shadow`: sombra de las tarjetas
+- `--color-bg` y `--color-bg-alt`: papel kraft (fondo general y secciones alternadas)
+- `--color-surface`: papel claro de tarjetas y burbujas
+- `--color-text` y `--color-text-muted`: tinta principal (también bordes y sombras) y texto secundario
+- `--color-accent` y `--color-accent-soft`: el azul risografía (enlaces, botones, notas a mano) y su versión clarita
+- `--color-on-accent`: color del texto sobre los botones azules
+- `--color-pop` y `--color-pop-soft`: el naranja risografía (formas grandes, trazos a mano) y su versión suave (avisos)
+- `--color-border-soft`: líneas finitas de tablas
+- `--color-grain`: los puntitos de la textura del papel
 
-Para probar otra paleta: cambiá el código hexadecimal (el `#xxxxxx`) de una línea, guardá, y Live Server recarga la página solo. Tip: buscá "color picker" en Google para elegir colores. **Ojo con el contraste**: el texto tiene que distinguirse bien del fondo (los textos tienen que quedar oscuros sobre fondos claros); si cambiás `--color-accent-dark` o `--color-text-muted`, mantenelos bastante oscuros.
+Para probar otra paleta: cambiá el código hexadecimal (el `#xxxxxx`) de una línea, guardá, y Live Server recarga la página solo. Tip: buscá "color picker" en Google para elegir colores. **Ojo con el contraste**: el texto tiene que distinguirse bien del fondo; si cambiás `--color-accent` o `--color-text-muted`, mantenelos bastante oscuros. El naranja `--color-pop` es solo decorativo: nunca lo uses para texto chico.
 
-Más abajo en `:root` hay también variables de tipografía (`--font-body`, `--font-heading`, `--font-size-base`) y espaciado (`--space-*`, `--radius`). Misma idea.
+Más abajo en `:root` hay también variables de tipografía (`--font-display`, `--font-body`, `--font-hand`, `--font-size-base`), espaciado (`--space-*`, `--radius`) y los dibujos de los trazos a mano (`--draw-*`). Misma idea.
 
 **Regla que respeté:** no hay ningún color escrito fuera de `:root`. Si agregás algo nuevo, creá una variable en vez de pegar un código de color suelto.
 
@@ -45,7 +46,7 @@ Más abajo en `:root` hay también variables de tipografía (`--font-body`, `--f
 
 ## 4. Placeholders (borradores) pendientes
 
-Todo texto borrador tiene la clase `placeholder`, que le dibuja una **línea punteada terracota** a la izquierda para que lo veas enseguida. Cuando completes un texto, borrá `placeholder` del `class` de ese párrafo (por ejemplo `<p class="placeholder">` → `<p>`).
+Todo texto borrador tiene la clase `placeholder`, que le dibuja una **línea punteada naranja** a la izquierda para que lo veas enseguida. Cuando completes un texto, borrá `placeholder` del `class` de ese párrafo (por ejemplo `<p class="placeholder">` → `<p>`).
 
 Pendientes, todos en `index.html`:
 
@@ -67,8 +68,7 @@ Pendientes, todos en `index.html`:
 - **No nombré ningún empleador ni empresa.** Eso lo decidís vos más adelante.
 - **No inventé resultados, métricas ni herramientas.** Todo lo que no me contaste quedó como borrador marcado.
 - **Una sola página con secciones** (Projects, About me, Contact) y menú con anclas: es lo más simple de mantener y de leer en el celular.
-- **Pop de color terracota** sobre crema y sage: contrasta con los verdes sin romper la calma. Se usa poco a propósito.
-- **Sin JavaScript, sin librerías, sin fuentes externas:** menos cosas que se rompen, carga rápido y no depende de terceros. Las fuentes son las del sistema del visitante.
+- **Sin JavaScript ni librerías:** menos cosas que se rompen y carga rápido. Las fuentes están guardadas en el propio repo (ver sección 10), así que tampoco dependen de terceros.
 - **Idioma de la página en inglés** (`lang="en"`), porque la vas a mandar a empresas; las notas y comentarios internos están en español.
 - **Texto "Electronic engineer · FIUBA"** arriba del título: salió de tus datos; cambialo si preferís otra cosa.
 - **Año del footer escrito a mano (2026):** sin JavaScript no se actualiza solo; hay que cambiarlo cada enero.
@@ -108,3 +108,32 @@ Cada página existe dos veces, y el botón **EN / ES** del encabezado es un enla
 - En las páginas de `es/` las rutas llevan `../` de más, porque están una carpeta más adentro.
 - Esta sección reemplaza lo dicho antes sobre el selector de idioma como pendiente de la versión 2.
 
+## 10. Diseño "Taller": la hoja corregida a mano
+
+El sitio imita una hoja impresa a dos tintas (naranja y azul, como una risografía) sobre papel kraft, con anotaciones a mano que marcan lo importante. Reemplaza al diseño crema + sage.
+
+**Tipografías** (en `fonts/`, licencia libre SIL OFL, cada una con su `OFL-*.txt`):
+
+- *Bricolage Grotesque* → títulos (`--font-display`)
+- *Instrument Sans* → texto (`--font-body`)
+- *Caveat* → solo las notas a mano (`--font-hand`)
+
+Solo incluyen letras latinas (alcanza para inglés y español). Si algún símbolo raro aparece con otra letra, es por eso.
+
+**Anotaciones a mano.** Son clases que podés poner o sacar en el HTML:
+
+| Clase | Qué hace | Ejemplo |
+|---|---|---|
+| `mark-circle` | Círculo naranja alrededor de una palabra | `<span class="mark-circle">lo que falla</span>` |
+| `mark-under` | Subrayado naranja irregular | `<span class="mark-under">lo manual</span>` |
+| `hand-note` | Nota escrita a mano en azul | `<p class="hand-note note-start" aria-hidden="true">empezá por acá</p>` |
+
+Además, sin tocar nada: todos los títulos de sección tienen subrayado a mano, el servicio principal lleva una estrella, los entregables se tildan y la línea de tiempo tiene una llave dibujada (solo en pantallas anchas).
+
+**Regla de oro:** dos o tres anotaciones por pantalla como máximo, siempre sobre algo que importa. Si todo está marcado, nada se destaca.
+
+- Las notas `hand-note` llevan `aria-hidden="true"` porque son decorativas: no pongas ahí información que no esté también en el texto normal.
+- Las notas con flecha (`note-start`, `note-hi`) están ubicadas a mano en `styles.css`; si cambiás mucho un texto, puede que haya que mover la flecha.
+- Si editás un texto con anotación en inglés, acordate de la versión en `es/` (y al revés).
+
+**La foto** ahora está en el hero, en duotono (gris + naranja con trama de puntos azul). El efecto lo hace el CSS: si cambiás `assets/profile.jpg`, el duotono se aplica solo.
