@@ -372,3 +372,11 @@ thead th { font-family: var(--font-display); background: var(--color-text); colo
 
 /* Las notas a mano siempre en azul, aunque estén dentro de una tarjeta */
 .service p.hand-note, .card p.hand-note { color: var(--color-accent); }
+
+/* ---------- Reservas (calendario en Contacto) ---------- */
+.booking { margin-block: var(--space-lg); }
+.booking iframe {
+  display: block; width: 100%; height: 600px; margin-bottom: var(--space-sm);
+  border: var(--stroke) solid var(--color-text); border-radius: var(--radius);
+  background: var(--color-surface);
+}
